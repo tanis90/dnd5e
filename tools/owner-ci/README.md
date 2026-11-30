@@ -10,6 +10,7 @@ tools/owner-ci/build.mjs      generate / assemble / verify / payload
 tools/owner-ci/verify-payload.mjs   zip ↔ 清单 的成员与字节复核
 tools/owner-ci/feats24-epic-prereq.test.mjs  feats24 史诗恩惠前置等级 + 账本自洽回归
 tools/owner-ci/origins24-zh.test.mjs  origins24 SRD 中文正文 + 源 YAML/派生面一致性回归
+tools/owner-ci/classes24-monk-self-restoration.test.mjs  2024 武僧 L10 Self-Restoration 条目 + 引用闭包回归
 .github/workflows/owner-ci.yml     测试线 + 出件线（tag + D8 血统门）
 ```
 

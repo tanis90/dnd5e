@@ -15,8 +15,8 @@
   },
   "generated": "2026-11-25T05:12:57.028Z",
   "fileCount": 1022,
-  "bytes": 48674226,
-  "setHash": "1110f857b73d4d2fa5367fabedb5750105170c86a2179c13449dc3d673d7d914",
+  "bytes": 48675642,
+  "setHash": "7115761dc4d2cac587c4b590853865959070a091c3fe09239f6b5f8da0db8ac5",
   "files": [
     {
       "path": "COMPLIANCE.md",
@@ -3385,8 +3385,8 @@
     },
     {
       "path": "packs-index/classes24.json",
-      "size": 94804,
-      "sha256": "169e9c8485ed968f7a9cfe7d66e77b046caf4360596c3225fad6c14a88c32214"
+      "size": 95138,
+      "sha256": "a600e4c6560c2bc9538555c4d6705efc8cf2e2872978b62a0bcaf044138d437a"
     },
     {
       "path": "packs-index/classfeatures.json",
@@ -3495,8 +3495,8 @@
     },
     {
       "path": "packs-json/classes24.json",
-      "size": 1006999,
-      "sha256": "5a350359a09d6ba10af5b03f6316a2cd856cf93a44832e3118d690683f30d9ce"
+      "size": 1008081,
+      "sha256": "489455fffd4127af43ee71815d65d8c02eec57690d75baa44c54f24c92506e5e"
     },
     {
       "path": "packs-json/classfeatures.json",
