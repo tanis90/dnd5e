@@ -64,6 +64,9 @@ jobs:
       - name: focused data regression (classes24 monk L10 Self-Restoration)
         run: node --test tools/owner-ci/classes24-monk-self-restoration.test.mjs
 
+      - name: focused data regression (2014 SRD spell class mappings)
+        run: node --test tools/owner-ci/spells-srd-class-mappings.test.mjs
+
       - name: assemble + verify (payload sha256 → zip → rebuild from source)
         run: node tools/owner-ci/build.mjs assemble --out-dir "$RUNNER_TEMP/owner-ci"
 

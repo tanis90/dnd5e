@@ -15,8 +15,8 @@
   },
   "generated": "2026-11-25T05:12:57.028Z",
   "fileCount": 1022,
-  "bytes": 48675642,
-  "setHash": "7115761dc4d2cac587c4b590853865959070a091c3fe09239f6b5f8da0db8ac5",
+  "bytes": 48675682,
+  "setHash": "cae61ebac1bdbac346dbade62d6d237b640aaa3f50ad62c899287fc881357878",
   "files": [
     {
       "path": "COMPLIANCE.md",
@@ -3560,8 +3560,8 @@
     },
     {
       "path": "packs-json/spells.json",
-      "size": 2167771,
-      "sha256": "95896c30a210d6b00409a6ccde93f5969a211b41c400ffea07b892ea5ba77274"
+      "size": 2167811,
+      "sha256": "129b62159e4edc7726f6d101418b4336eb1ce44c3c0b6bdc3bcd7d15e4104047"
     },
     {
       "path": "packs-json/spells24.json",
