@@ -10,6 +10,40 @@ import { filteredKeys, localizeSchema } from "../../utils.mjs";
  * @import { TraitAdvancementApplicationData, TraitAdvancementReversalOptions, TraitChoices } from "./_types.mjs";
  */
 
+const { ArrayField, SetField } = foundry.data.fields;
+
+/**
+ * Traits stored as sets on actor data. Actor types without these fields (such as NPCs) should not receive numeric
+ * proficiency values when applying these traits.
+ * @type {Set<string>}
+ */
+const SET_STORED_TRAITS = new Set(["armor", "weapon"]);
+
+/**
+ * Retrieve the schema field for a key path within an actor's system data.
+ * @param {Actor5e} actor  Actor whose schema should be checked.
+ * @param {string} keyPath  Key path to look up.
+ * @returns {DataField|void}
+ */
+function schemaField(actor, keyPath) {
+  if ( !keyPath?.startsWith("system.") ) return;
+  return actor.system?.schema?.getField(keyPath.slice(7));
+}
+
+/**
+ * Warn when a declared collection field contains a value that cannot be treated as a collection.
+ * @param {Actor5e} actor  Actor being updated.
+ * @param {string} keyPath  Field that contains the invalid value.
+ * @param {string} key  Trait key being applied or reversed.
+ * @param {*} value  Invalid value.
+ */
+function warnInvalidCollectionValue(actor, keyPath, key, value) {
+  console.warn(
+    `TraitAdvancement | Actor "${actor.uuid}" has a non-collection value at "${keyPath}" for trait "${key}" `
+    + `(${foundry.utils.getType(value)}); skipping the actor update for this field.`
+  );
+}
+
 /**
  * Advancement that grants the player with certain traits or presents them with a list of traits from which
  * to choose.
@@ -125,12 +159,21 @@ export default class TraitAdvancement extends Advancement {
       const keyPath = this.configuration.mode === "mastery" ? "system.traits.weaponProf.mastery.value"
         : Trait.changeKeyPath(key);
       let existingValue = updates[keyPath] ?? foundry.utils.getProperty(this.actor, keyPath);
+      const field = schemaField(this.actor, keyPath);
+      const isCollection = (field instanceof SetField) || (field instanceof ArrayField);
+      const isSetStoredTrait = (this.configuration.mode === "mastery")
+        || SET_STORED_TRAITS.has(key.split(":")[0]);
 
-      if ( ["Array", "Set"].includes(foundry.utils.getType(existingValue)) ) {
-        existingValue = new Set(existingValue);
-        existingValue.add(key.split(":").pop());
-        updates[keyPath] = Array.from(existingValue);
-      } else if ( (this.configuration.mode !== "expertise") || (existingValue !== 0) ) {
+      if ( isCollection ) {
+        if ( ["Array", "Set"].includes(foundry.utils.getType(existingValue)) ) {
+          existingValue = new Set(existingValue);
+          existingValue.add(key.split(":").pop());
+          updates[keyPath] = Array.from(existingValue);
+        } else {
+          warnInvalidCollectionValue(this.actor, keyPath, key, existingValue);
+        }
+      } else if ( (field || !isSetStoredTrait)
+        && ((this.configuration.mode !== "expertise") || (existingValue !== 0)) ) {
         updates[keyPath] = (this.configuration.mode === "default")
           || ((this.configuration.mode === "upgrade") && (existingValue === 0)) ? 1 : 2;
       }
@@ -182,16 +225,26 @@ export default class TraitAdvancement extends Advancement {
       const keyPath = this.configuration.mode === "mastery" ? "system.traits.weaponProf.mastery.value"
         : Trait.changeKeyPath(key);
       let existingValue = updates[keyPath] ?? foundry.utils.getProperty(this.actor, keyPath);
+      const field = schemaField(this.actor, keyPath);
+      const isCollection = (field instanceof SetField) || (field instanceof ArrayField);
+      const isSetStoredTrait = (this.configuration.mode === "mastery")
+        || SET_STORED_TRAITS.has(key.split(":")[0]);
 
-      if ( ["Array", "Set"].includes(foundry.utils.getType(existingValue)) ) {
-        existingValue = new Set(existingValue);
-        existingValue.delete(key.split(":").pop());
-        updates[keyPath] = Array.from(existingValue);
+      if ( isCollection ) {
+        if ( ["Array", "Set"].includes(foundry.utils.getType(existingValue)) ) {
+          existingValue = new Set(existingValue);
+          existingValue.delete(key.split(":").pop());
+          updates[keyPath] = Array.from(existingValue);
+        } else {
+          warnInvalidCollectionValue(this.actor, keyPath, key, existingValue);
+        }
       }
 
-      else if ( this.configuration.mode === "expertise" ) updates[keyPath] = 1;
-      else if ( this.configuration.mode === "upgrade" ) updates[keyPath] = existingValue === 1 ? 0 : 1;
-      else updates[keyPath] = 0;
+      else if ( field || !isSetStoredTrait ) {
+        if ( this.configuration.mode === "expertise" ) updates[keyPath] = 1;
+        else if ( this.configuration.mode === "upgrade" ) updates[keyPath] = existingValue === 1 ? 0 : 1;
+        else updates[keyPath] = 0;
+      }
       // NOTE: When using forced expertise mode, this will not return to original value
       // if the value before being applied is 1.
     }

@@ -13,10 +13,10 @@
     "artifactHash": "cd745d66e5d7a5b907b9cc6dafd0b426e234d17fcc91ad73ed872768dd154de3",
     "generatedAt": "2026-11-10"
   },
-  "generated": "2026-11-25T05:12:57.028Z",
+  "generated": "2026-12-02T08:09:20.042Z",
   "fileCount": 1022,
-  "bytes": 48675682,
-  "setHash": "cae61ebac1bdbac346dbade62d6d237b640aaa3f50ad62c899287fc881357878",
+  "bytes": 48678605,
+  "setHash": "d19e2c41c87e4c9c212db3316fdf2b1b9b6610205e0b5595ad802d676bdd1408",
   "files": [
     {
       "path": "COMPLIANCE.md",
@@ -1975,8 +1975,8 @@
     },
     {
       "path": "dnd5e.mjs",
-      "size": 3008073,
-      "sha256": "d334ce3fe38968811564c66991d93045743a49f50c6faadd8f2391882fef326f"
+      "size": 3010996,
+      "sha256": "43c9fa6218778929d35e6b1aea4f5836aee27ac250c11b17fe6d03c3d63e6321"
     },
     {
       "path": "fonts/roboto-condensed/LICENSE",

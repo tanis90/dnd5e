@@ -634,16 +634,29 @@ export default class BaseActorSheet extends PrimarySheetMixin(
    */
   _prepareTraits(context) {
     const traits = {};
+    const prepareValues = (value, trait, field) => {
+      if ( !value ) return [];
+      let values = value;
+      if ( values instanceof Set ) values = Array.from(values);
+      else if ( !Array.isArray(values) ) values = [values];
+      return values.filter(v => {
+        if ( typeof v === "string" ) return true;
+        console.warn(
+          `BaseActorSheet | Actor "${this.actor.uuid}" has a non-string value at "${field}" `
+          + `for ${trait} traits (${foundry.utils.getType(v)}); ignoring it.`
+        );
+        return false;
+      });
+    };
+
     for ( const [trait, config] of Object.entries(CONFIG.DND5E.traits) ) {
       const key = config.actorKeyPath ?? `system.traits.${trait}`;
-      const data = foundry.utils.deepClone(foundry.utils.getProperty(this.actor, key));
-      if ( ["dm", "languages"].includes(trait) || !data ) continue;
+      const raw = foundry.utils.getProperty(this.actor, key);
+      if ( ["dm", "languages"].includes(trait) || !raw ) continue;
 
-      let values = data.value;
-      if ( !values ) values = [];
-      else if ( values instanceof Set ) values = Array.from(values);
-      else if ( !Array.isArray(values) ) values = [values];
-      values = values.map(key => {
+      // Read values from the raw data since deepClone may normalize nested Sets into plain objects.
+      const data = foundry.utils.deepClone(raw);
+      const values = prepareValues(raw.value, trait, `${key}.value`).map(key => {
         const value = { key, label: Trait.keyLabel(key, { trait }) ?? key };
         const icons = value.icons = [];
         if ( data.bypasses?.size && CONFIG.DND5E.damageTypes[key]?.isPhysical ) icons.push(...data.bypasses.map(p => {
@@ -700,7 +713,11 @@ export default class BaseActorSheet extends PrimarySheetMixin(
     }
 
     // Display weapon masteries
-    for ( const key of this.actor.system.traits?.weaponProf?.mastery?.value ?? [] ) {
+    const masteryField = "system.traits.weaponProf.mastery.value";
+    const masteries = prepareValues(
+      this.actor.system.traits?.weaponProf?.mastery?.value, "weapon", masteryField
+    );
+    for ( const key of masteries ) {
       let value = traits.weapon?.find(w => w.key === key);
       if ( !value ) {
         value = { key, label: Trait.keyLabel(key, { trait: "weapon" }) ?? key, icons: [] };
