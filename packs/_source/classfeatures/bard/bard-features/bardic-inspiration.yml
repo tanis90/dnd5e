@@ -95,7 +95,7 @@ system:
         prompt: true
         override: false
       roll:
-        formula: 1@scale.bard.inspiration
+        formula: ''
         name: ''
         prompt: false
         visible: false
