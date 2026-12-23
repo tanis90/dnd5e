@@ -13,10 +13,10 @@
     "artifactHash": "cd745d66e5d7a5b907b9cc6dafd0b426e234d17fcc91ad73ed872768dd154de3",
     "generatedAt": "2026-11-10"
   },
-  "generated": "2026-12-02T08:09:20.042Z",
+  "generated": "2026-12-23T14:40:18.440Z",
   "fileCount": 1022,
-  "bytes": 48678605,
-  "setHash": "d19e2c41c87e4c9c212db3316fdf2b1b9b6610205e0b5595ad802d676bdd1408",
+  "bytes": 48678581,
+  "setHash": "ed2f4224177df75105acece6cd24f84e2e5a32dd491d3fffd09313848a37b9cc",
   "files": [
     {
       "path": "COMPLIANCE.md",
@@ -3500,8 +3500,8 @@
     },
     {
       "path": "packs-json/classfeatures.json",
-      "size": 416712,
-      "sha256": "b7f4d533597cd3d3e5f26809776f28da4326deabcc91291868093b6a2af54d1f"
+      "size": 416688,
+      "sha256": "f5aa3f46d4bf7f9e0a8f744d1d7355553f1a154d7c428e3c2a50677e28dea38d"
     },
     {
       "path": "packs-json/content24.json",
